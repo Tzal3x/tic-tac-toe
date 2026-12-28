@@ -63,6 +63,7 @@ def playVersus():
         else:
             cell = int(input("Player 2 (O), pick a cell: ..."))
             state[cell] = Mark.O.value  # TODO: implement validMove (catch)
+        moves += 1
         print(grid(state))
     if whoPlays:
         print("Player 1 has won!")
