@@ -4,7 +4,6 @@ from enum import Enum
 class Mark(Enum):
     X = "X"
     O = "O"
-    EMPTY = " "
 
 
 class Mode(Enum):
@@ -56,14 +55,28 @@ def playVersus():
         if moves == 9:
             print("Draw! Shake hands.")
             return
-        whoPlays = not whoPlays
-        if whoPlays:  # TODO: implement validInput
-            cell = int(input("Player 1 (X), pick a cell: ..."))
-            state[cell] = Mark.X.value  # TODO: implement validMove (catch)
+        if whoPlays:
+            try:
+                cell = int(input("Player 1 (X), pick a cell: ..."))
+            except ValueError:
+                print("Invalid input. Pick a valid number 0-8.")
+                continue
+            if not isinstance(state[cell], int):
+                print("Previous moves can't be overwritten. Pick another cell.")
+                continue
+            state[cell] = Mark.X.value
         else:
-            cell = int(input("Player 2 (O), pick a cell: ..."))
-            state[cell] = Mark.O.value  # TODO: implement validMove (catch)
+            try:
+                cell = int(input("Player 2 (O), pick a cell: ..."))
+            except ValueError:
+                print("Invalid input. Pick a valid number 0-8.")
+                continue
+            if not isinstance(state[cell], int):
+                print("Previous moves can't be overwritten. Pick another cell.")
+                continue
+            state[cell] = Mark.O.value
         moves += 1
+        whoPlays = not whoPlays
         print(grid(state))
     if whoPlays:
         print("Player 1 has won!")
