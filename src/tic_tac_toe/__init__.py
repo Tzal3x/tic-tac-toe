@@ -20,7 +20,7 @@ def menu() -> Mode:
     contents = """
 == TIC-TAC-TOE ==
 Choose your mode:
-    1. Single Player (Soon)
+    1. Single Player (coming soon)
     2. Two Players
 """
     print(contents)
@@ -47,17 +47,47 @@ def playSingle():
 
 def playVersus():
     print("Two-player (versus) mode selected.")
-    state: list[int | str] = list(range(9)) 
+    state: list[int | str] = list(range(9))
     whoPlays = 1
-    while True:  # TODO: implement isGameOver
-        print(grid(state))
+    cell = -1
+    moves = 0
+    print(grid(state))
+    while not isGameOver(cell, state):  # TODO: implement isGameOver
+        if moves == 9:
+            print("Draw! Shake hands.")
+            return
+        whoPlays = not whoPlays
         if whoPlays:  # TODO: implement validInput
             cell = int(input("Player 1 (X), pick a cell: ..."))
             state[cell] = Mark.X.value  # TODO: implement validMove (catch)
         else:
             cell = int(input("Player 2 (O), pick a cell: ..."))
             state[cell] = Mark.O.value  # TODO: implement validMove (catch)
-        whoPlays = not whoPlays
+        print(grid(state))
+    if whoPlays:
+        print("Player 1 has won!")
+    else:
+        print("Player 2 has won!")
+
+
+def isGameOver(cell, state) -> bool:
+    if cell == -1:
+        return False
+    victorylines = (
+        (0, 1, 2),
+        (3, 4, 5),
+        (6, 7, 8),
+        (0, 3, 6),
+        (1, 4, 7),
+        (2, 5, 8),
+        (0, 4, 8),
+        (2, 4, 6),
+    )
+    return any(
+        all(state[i] == state[cell] for i in line)
+        for line in victorylines
+        if cell in line
+    )
 
 
 def grid(state):
