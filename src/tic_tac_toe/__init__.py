@@ -65,19 +65,19 @@ def playVersus():
             return
         if whoPlays:
             cell = makeLegalMove(state, whoPlays)
-            state[cell] = Mark.X.value
+            state[cell] = Mark.O.value
         else:
             cell = makeLegalMove(state, whoPlays)
-            state[cell] = Mark.O.value
+            state[cell] = Mark.X.value
         moves += 1
         print(grid(state))
-    print(f"Player {Player(whoPlays)} has won!")
+    print(f"Player {int(whoPlays) + 1} has won!")
 
 
 def makeLegalMove(state, player):
     while True:
         try:
-            cell = int(input(f"{Player(player)}, pick a cell: ..."))
+            cell = int(input(f"{int(player) + 1}, pick a cell: ..."))
         except ValueError:
             print("Invalid input. Pick a valid number 0-8.")
             continue
