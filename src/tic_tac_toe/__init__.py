@@ -53,6 +53,7 @@ def playVersus():
     moves = 0
     print(grid(state))
     while not isGameOver(cell, state):  # TODO: implement isGameOver
+        whoPlays = not whoPlays
         if moves == 9:
             print("Draw! Shake hands.")
             return
@@ -83,7 +84,6 @@ def playVersus():
                 continue
             state[cell] = Mark.O.value
         moves += 1
-        whoPlays = not whoPlays
         print(grid(state))
     if whoPlays:
         print("Player 1 has won!")
