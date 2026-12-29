@@ -1,5 +1,6 @@
 from enum import Enum
 
+VALID_CELLS = range(9)
 
 class Mark(Enum):
     X = "X"
@@ -61,6 +62,9 @@ def playVersus():
             except ValueError:
                 print("Invalid input. Pick a valid number 0-8.")
                 continue
+            if cell not in VALID_CELLS:
+                print("Not a valid cell. Pick another number")
+                continue
             if not isinstance(state[cell], int):
                 print("Previous moves can't be overwritten. Pick another cell.")
                 continue
@@ -70,6 +74,9 @@ def playVersus():
                 cell = int(input("Player 2 (O), pick a cell: ..."))
             except ValueError:
                 print("Invalid input. Pick a valid number 0-8.")
+                continue
+            if cell not in VALID_CELLS:
+                print("Not a valid cell. Pick another number")
                 continue
             if not isinstance(state[cell], int):
                 print("Previous moves can't be overwritten. Pick another cell.")
