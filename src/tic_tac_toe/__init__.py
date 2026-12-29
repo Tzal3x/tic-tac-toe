@@ -2,6 +2,7 @@ from enum import Enum
 
 VALID_CELLS = range(9)
 
+
 class Mark(Enum):
     X = "X"
     O = "O"
@@ -10,6 +11,11 @@ class Mark(Enum):
 class Mode(Enum):
     Single = "1"
     Versus = "2"
+
+
+class Player(Enum):
+    Player1 = 0
+    Player2 = 1
 
 
 def main() -> None:
@@ -48,47 +54,40 @@ def playSingle():
 def playVersus():
     print("Two-player (versus) mode selected.")
     state: list[int | str] = list(range(9))
-    whoPlays = 1
+    whoPlays = 1  # 0 = Player 1, 1 = Player 2
     cell = -1
     moves = 0
     print(grid(state))
-    while not isGameOver(cell, state):  # TODO: implement isGameOver
+    while not isGameOver(cell, state):
         whoPlays = not whoPlays
         if moves == 9:
             print("Draw! Shake hands.")
             return
         if whoPlays:
-            try:
-                cell = int(input("Player 1 (X), pick a cell: ..."))
-            except ValueError:
-                print("Invalid input. Pick a valid number 0-8.")
-                continue
-            if cell not in VALID_CELLS:
-                print("Not a valid cell. Pick another number")
-                continue
-            if not isinstance(state[cell], int):
-                print("Previous moves can't be overwritten. Pick another cell.")
-                continue
+            cell = makeLegalMove(state, whoPlays)
             state[cell] = Mark.X.value
         else:
-            try:
-                cell = int(input("Player 2 (O), pick a cell: ..."))
-            except ValueError:
-                print("Invalid input. Pick a valid number 0-8.")
-                continue
-            if cell not in VALID_CELLS:
-                print("Not a valid cell. Pick another number")
-                continue
-            if not isinstance(state[cell], int):
-                print("Previous moves can't be overwritten. Pick another cell.")
-                continue
+            cell = makeLegalMove(state, whoPlays)
             state[cell] = Mark.O.value
         moves += 1
         print(grid(state))
-    if whoPlays:
-        print("Player 1 has won!")
-    else:
-        print("Player 2 has won!")
+    print(f"Player {Player(whoPlays)} has won!")
+
+
+def makeLegalMove(state, player):
+    while True:
+        try:
+            cell = int(input(f"{Player(player)}, pick a cell: ..."))
+        except ValueError:
+            print("Invalid input. Pick a valid number 0-8.")
+            continue
+        if cell not in VALID_CELLS:
+            print("Not a valid cell. Pick another number")
+            continue
+        if not isinstance(state[cell], int):
+            print("Previous moves can't be overwritten. Pick another cell.")
+            continue
+        return cell
 
 
 def isGameOver(cell, state) -> bool:
